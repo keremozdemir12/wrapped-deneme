@@ -9,7 +9,7 @@ button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #FFE9D
 <button id="b">Yılını izle</button><small id="n">Deneme sürümü, kişi ve sayılar kurgusal.</small></main>
 <script>
 const adres=new URL('story.html',location.href).href,T=window.microsoftTeams;let icinde=false;
-if(T)T.app.initialize().then(()=>{icinde=true}).catch(()=>{});
+if(T)T.app.initialize().then(()=>{icinde=true;T.app.notifyAppLoaded();T.app.notifySuccess()}).catch(()=>{});
 document.getElementById('b').onclick=()=>{
  if(icinde&&T.dialog.url.isSupported())T.dialog.url.open({url:adres,title:'Architecht 2026 AI Wrapped',size:{height:760,width:440}});
  else{if(icinde)document.getElementById('n').textContent='Bu Teams sürümü pencereyi desteklemiyor, story bu sayfada açılıyor.';location.href=adres}
