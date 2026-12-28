@@ -1,0 +1,17 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copilot Wrapped denemesi</title><meta name="robots" content="noindex"><script src="https://res.cdn.office.net/teams-js/2.60.0/js/MicrosoftTeams.min.js" integrity="sha384-oM1pbPWSxyAWgEVI9GzHDR2xzdMMehbAdsl9cH5emcTxX9Qr/kE4IS/Ld5IdcLmy" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#1E0A08;color:#FFE9D2;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(340px,100%)}img{display:block;width:100%;border-radius:16px;aspect-ratio:9/12;object-fit:cover;object-position:top}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:20px 0 4px}p{margin:0 0 18px}
+button{width:100%;min-height:48px;border:0;border-radius:24px;background:#FFC22E;color:#1E0A08;font:600 16px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #FFE9D2;outline-offset:3px}small{display:block;margin-top:14px;opacity:.75}
+</style></head><body><main><img src="kapak.jpg" alt="Mert, 32 iş günü üst üste Copilot’la çalıştın."><h1>Mert, Copilot yılın hazır.</h1><p>Yaklaşık 1 dakika. Dokunarak ilerle.</p>
+<button id="b">Yılını izle</button><small id="n">Deneme sürümü, kişi ve sayılar kurgusal.</small></main>
+<script>
+const adres=new URL('story.html',location.href).href,T=window.microsoftTeams;let icinde=false;
+if(T)T.app.initialize().then(()=>{icinde=true}).catch(()=>{});
+document.getElementById('b').onclick=()=>{
+ if(icinde&&T.dialog.url.isSupported())T.dialog.url.open({url:adres,title:'Copilot Wrapped 2026',size:{height:760,width:440}});
+ else{if(icinde)document.getElementById('n').textContent='Bu Teams sürümü pencereyi desteklemiyor, story bu sayfada açılıyor.';location.href=adres}
+};
+</script></body></html>
