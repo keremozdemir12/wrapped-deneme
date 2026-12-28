@@ -1,0 +1,5 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deneme</title><style>body{margin:0;padding:32px 24px;background:#FFC22E;color:#1E0A08;font:600 20px/1.5 system-ui,sans-serif}h1{font-size:34px;line-height:1.1}</style></head><body><h1>Sayfa açıldı.</h1><p id="d">Teams’e bağlanıyor...</p><meta name="robots" content="noindex"><script src="https://res.cdn.office.net/teams-js/2.60.0/js/MicrosoftTeams.min.js" integrity="sha384-oM1pbPWSxyAWgEVI9GzHDR2xzdMMehbAdsl9cH5emcTxX9Qr/kE4IS/Ld5IdcLmy" crossorigin="anonymous"></script><script>
+const d=document.getElementById('d'),T=window.microsoftTeams;
+if(!T)d.textContent='Teams kütüphanesi yüklenemedi.';
+else T.app.initialize().then(()=>{T.app.notifyAppLoaded();T.app.notifySuccess();return T.app.getContext()}).then(c=>{d.textContent='Teams bağlandı: '+c.app.host.clientType+', '+c.page.frameContext}).catch(e=>{d.textContent='Teams bağlanamadı: '+(e&&e.message||e)});
+</script></body></html>
