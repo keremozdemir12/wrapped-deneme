@@ -11,7 +11,7 @@ button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #FFE9D
 const adres=new URL('story.html',location.href).href,T=window.microsoftTeams;let icinde=false;
 if(T)T.app.initialize().then(()=>{icinde=true}).catch(()=>{});
 document.getElementById('b').onclick=()=>{
- if(icinde&&T.dialog.url.isSupported())T.dialog.url.open({url:adres,title:'Copilot Wrapped 2026',size:{height:760,width:440}});
+ if(icinde&&T.dialog.url.isSupported())T.dialog.url.open({url:adres,title:'Architecht 2026 AI Wrapped',size:{height:760,width:440}});
  else{if(icinde)document.getElementById('n').textContent='Bu Teams sürümü pencereyi desteklemiyor, story bu sayfada açılıyor.';location.href=adres}
 };
 </script></body></html>
